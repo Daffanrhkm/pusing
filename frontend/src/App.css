@@ -1,9 +1,87 @@
-body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; padding: 20px; }
-.container { max-width: 980px; margin: 0 auto }
-.two-col { display: flex; gap: 20px }
-.card { background: #fff; border: 1px solid #eee; padding: 16px; border-radius: 8px; flex: 1 }
-label { display:block; margin-bottom:8px }
-input { width:100%; padding:8px; margin-top:4px }
-button { padding:8px 12px; margin-top:8px }
-table { width:100%; border-collapse:collapse }
-th, td { text-align:left; padding:8px; border-bottom:1px solid #f0f0f0 }
+/* Improved styling for Pusing - Job Tracker
+   - Uses Inter font
+   - Softer card UI, colored buttons, badges for status
+   - Responsive two-column layout collapses to one column on small screens
+*/
+
+:root{
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #4f46e5; /* indigo-600 */
+  --accent-600: #4338ca;
+  --success: #047857;
+  --danger: #dc2626;
+  --glass: rgba(255,255,255,0.6);
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg, #f6f8fb 0%, #eef2ff 100%);
+  color:#0f172a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:32px 16px;
+}
+
+.container{
+  max-width:1000px;
+  margin:0 auto;
+}
+
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:20px;
+}
+
+h1{margin:0;font-size:1.4rem}
+
+.card{
+  background:var(--card);
+  border-radius:12px;
+  padding:18px;
+  box-shadow:0 6px 18px rgba(15,23,42,0.06);
+}
+
+.two-col{display:grid;grid-template-columns:360px 1fr;gap:20px}
+@media (max-width:880px){.two-col{grid-template-columns:1fr}}
+
+form.card{display:flex;flex-direction:column;gap:10px}
+form h2{margin:0 0 6px 0;font-size:1rem}
+
+label{display:block;font-size:0.9rem;color:var(--muted)}
+input{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;margin-top:6px;font-size:0.95rem}
+
+button{cursor:pointer;border:0;border-radius:8px;padding:8px 12px;font-weight:600}
+button.primary{background:linear-gradient(180deg,var(--accent),var(--accent-600));color:white}
+button.ghost{background:transparent;border:1px solid #e6e9ef}
+
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #f1f5f9;font-size:0.95rem}
+tr:hover td{background:linear-gradient(180deg, rgba(79,70,229,0.03), rgba(79,70,229,0.01))}
+
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;font-size:0.85rem;color:white;font-weight:600}
+.badge.applied{background:#f59e0b;color:white} /* amber */
+.badge.interview{background:#06b6d4} /* cyan */
+.badge.offer{background:#10b981} /* green */
+.badge.rejected{background:#ef4444} /* red */
+.badge.default{background:#6b7280}
+
+.actions{display:flex;gap:8px}
+.btn-icon{background:transparent;border-radius:8px;padding:6px;border:1px solid transparent}
+.btn-icon:hover{background:#f3f4f6}
+
+.meta{font-size:0.85rem;color:var(--muted)}
+
+.footer{margin-top:18px;font-size:0.85rem;color:var(--muted);text-align:center}
+
+/* small helpers */
+.link{color:var(--accent);text-decoration:none}
+small.note{color:var(--muted)}
